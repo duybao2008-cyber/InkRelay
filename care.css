@@ -1,0 +1,63 @@
+#careLink,.brandlink{color:#154635;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:48px}
+#care{max-width:1120px;width:92%;margin:auto;padding-bottom:24px}
+#care [hidden],body.inCare>header,body.inCare>main{display:none}
+#care .topline{padding:14px 0;border-bottom:1px solid #bfccc2;flex-wrap:wrap}
+#care .topline strong{color:#143d37}
+#care .topline small{margin-left:6px;letter-spacing:1px}
+#care .topline nav,#care .row{flex-wrap:wrap}
+#care .lead{padding:22px 0 18px}
+#care h1{font-size:clamp(34px,4vw,52px)}
+#care .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#care select{min-height:50px;border:1px solid #98b5a4;border-radius:12px;padding:0 10px;color:#163e39;background:white;font:inherit}
+#careGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#care button{min-height:52px;font-weight:650}
+#care .tile{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:24px 12px;min-height:clamp(136px,22vh,204px);font-size:clamp(23px,2.3vw,34px);line-height:1.18;letter-spacing:-.6px;overflow-wrap:anywhere;border:2px solid #d1dbd3;border-radius:24px}
+#care .tile:hover{border-color:#327960}
+#care .glyph{display:grid;place-items:center;border-radius:20px;background:var(--tone,#e3ede4);width:74px;height:74px;color:#163a34}
+#care .glyph svg{width:48px;height:48px}
+#care .lit{box-shadow:inset 0 0 0 6px #c6f77f,0 0 0 2px #143d36;background:#143d36;color:white}
+#care .lit:before{content:'▶';position:absolute;top:16px;left:18px;font-size:24px;color:#c6f77f}
+#care .sender{max-width:930px;text-align:center;margin:30px auto;overflow-wrap:anywhere}
+#care .sender h1{font-size:clamp(42px,6vw,86px);padding:26px 0}
+#answers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#answers button{min-height:106px;font-size:26px;position:relative}
+#care .careFoot{padding:18px 0;font-size:16px}
+#care .careFoot p{max-width:730px}
+#care #selectHere{width:100%;margin-top:12px;font-size:21px}
+#care .tiny{font-size:14px}
+#care .customTools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#care button:focus-visible,#care a:focus-visible{outline:4px solid #ca591c;outline-offset:3px}
+@media(max-width:760px){
+header{flex-wrap:wrap;padding:10px 0}header nav{gap:12px;flex-wrap:wrap}
+#careGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#care .tile{font-size:21px;min-height:114px;gap:8px;padding:12px 7px;border-radius:18px}
+#care .glyph{width:48px;height:48px;border-radius:13px}
+#care .glyph svg{width:34px;height:34px}
+#care .topline{gap:3px;padding:5px 0}
+#care .topline strong{font-size:20px}
+#care .lead{padding:12px 0;gap:8px}
+#care .lead p{font-size:15px}
+#care .lead h1{font-size:31px;letter-spacing:-1.2px}
+#care .lit:before{top:8px;left:10px;font-size:15px}
+#care .tools{gap:5px}
+#care .tools button,#care select{padding:8px;font-size:16px}
+#answers{grid-template-columns:1fr}
+#answers button{min-height:84px}
+#care .careFoot{gap:8px}
+}
+
+
+#ciDialog{width:min(94%,730px);padding:22px;overflow-wrap:anywhere}
+#ciDialog p{margin:5px 0 9px}
+#ciDialog .row{flex-wrap:wrap;gap:8px}
+#ciDialog h2{font-size:28px}
+#ciCanvas{background:radial-gradient(#417069 1.2px,transparent 1.3px) center/21px 21px,#123e39;width:100%;height:clamp(160px,29vh,272px);touch-action:none;cursor:crosshair;border-radius:18px;display:block}
+#ciKeys{display:flex;gap:10px;flex-wrap:wrap;max-height:112px;overflow:auto;margin:9px 0}
+#ciKeys span{display:flex;align-items:center;gap:6px;font-weight:600;max-width:100%}
+#ciKeys svg,#ciStatus svg{width:52px;height:50px}
+#ciStatus{margin:12px 0;padding:12px;background:#e6f4da;border-radius:14px}
+#ciStatus button{margin:6px}
+#ciTeach select{font:inherit;min-height:48px;color:#143d37;border:1px solid #92ab9c;border-radius:12px;padding:6px;max-width:100%;flex:1;min-width:160px}
+#ciTeach[hidden]{display:none}
+#ciDialog .tiny{font-size:14px;margin-top:12px}
+@media(max-width:600px){#ciDialog{padding:14px}#ciDialog h2{font-size:23px}#ciKeys span{font-size:14px}#ciKeys svg{width:38px;height:38px}#ciTeach button{width:100%}}

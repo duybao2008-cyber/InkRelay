@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InkRelay · My phrase board</title>
+<link rel="stylesheet" href="care.css"><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#192f2d;font:17px/1.4 'Segoe UI',sans-serif}
+main,header{width:min(1120px,92%);margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #ced6cd}strong{font-size:24px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}
+small,.tag{font:bold 12px/1.4 'Segoe UI',sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:#46645e}
+button,input{font:inherit;font-weight:600;border:1px solid #bbc9bf;border-radius:14px;background:#fffefa;padding:11px 18px;color:inherit;min-height:48px;cursor:pointer}
+button:hover{border-color:#136452;background:#e3efdf}button:focus-visible,input:focus{outline:4px solid #df723e}
+.dark{background:#163e39;color:white;border-color:transparent}.dark:hover{background:#305c53}.lime,.lime:hover{background:#cdf482;color:#123a31;border-color:transparent}
+h1,h2,p{margin:0}h1{font:normal clamp(36px,4vw,59px)/1.12 Georgia;letter-spacing:-2px;margin-bottom:8px}h2{font-size:23px;letter-spacing:-.6px}
+.intro{margin:32px 0 24px}p{color:#49625e}section{display:grid;grid-template-columns:1.65fr 1fr;gap:24px}
+.pad{border-radius:26px;background:#123e39;color:white;padding:24px;display:flex;flex-direction:column}
+.pad small{color:#cbef9b}.pad button:not(.lime){background:#23514b;color:white;border-color:#6b938a}
+#board{display:block;width:100%;height:clamp(224px,32vh,292px);touch-action:none;cursor:crosshair;background:radial-gradient(#417069 1.2px,transparent 1.3px) center/22px 22px;margin:14px 0;border-radius:15px}
+#result{background:#f1f8df;color:#123e39;padding:18px;border-radius:17px;min-height:100px;overflow-wrap:anywhere}
+#result button{margin-top:10px;margin-right:6px}#result p{font-size:15px}aside{display:flex;flex-direction:column;gap:12px}
+.card{display:flex;align-items:center;text-align:left;width:100%;padding:15px;gap:16px;border-radius:19px;overflow-wrap:anywhere}
+.card span{flex:1}.card svg,.icon{width:72px;height:66px;border-radius:14px;background:#e3eacf;flex-shrink:0}.card:nth-child(2) svg{background:#ffdbc4}.card:nth-child(3) svg{background:#d9e4fa}
+.card small{display:block;letter-spacing:.8px;font-size:11px;margin-top:4px}#cards{display:grid;gap:10px}
+.note{padding:16px;background:#e6ede5;border-radius:18px;margin-top:auto}.note p{font-size:15px;margin:5px 0}
+footer{padding:22px 0;font-size:14px;color:#506560}dialog{border:0;border-radius:24px;padding:30px;width:min(94%,550px);color:inherit;background:#fffef8}dialog::backdrop{background:#092f2cd9}dialog p,dialog nav,input{margin-top:15px}input{width:100%;cursor:text}
+#show{width:94%;text-align:center;padding:9vh 3vw}#show h1{font-size:clamp(42px,8vw,115px);overflow-wrap:anywhere;margin:7vh 0}#show nav{justify-content:center}
+@media(max-width:760px){section{grid-template-columns:1fr}header small{display:none}.pad{padding:15px}#board{height:225px}.intro{margin:22px 0}button{padding:10px 12px}.row{flex-wrap:wrap}h1{letter-spacing:-1px}}
+@media(min-width:761px){header{padding:15px 0}.intro{margin:20px 0}.card{padding:11px}.pad{padding:20px}} 
+#controls .row{flex-wrap:wrap;gap:6px}#controls button{font-size:16px;padding:10px}
+#measure{margin-bottom:14px;padding:14px;border-radius:18px;background:#dcf3ba}
+#measure nav{margin:0}#measure small{letter-spacing:1px}#results table{width:100%;margin:20px 0;border-collapse:collapse}td,th{padding:8px 4px;text-align:left;border-bottom:1px solid #ccd7d4}
+button:disabled{opacity:.6;cursor:default}#cards{max-height:48vh;overflow:auto}#help,#manage{overflow-wrap:anywhere}#guide{font-size:16px}
+#result small{color:#37534b}#result button:focus-visible{outline-offset:2px}
+@media(max-width:760px){#cards{max-height:none}#measure .row{gap:5px}#measure button{min-height:44px}body:has(#measure:not([hidden])) .intro{display:none}#measure{margin-top:8px}body:has(#measure:not([hidden])) #board{height:160px}body:has(#measure:not([hidden])) .pad:has(#board[data-tap]) #board{display:none}}
+</style>
+<header><strong><svg width="42" height="42" viewBox="0 0 42 42"><rect width="42" height="42" rx="13" fill="#163e39"/><path d="M8 19L16 30L27 11L34 21" fill="none" stroke="#cdf482" stroke-linejoin="round" stroke-linecap="round" stroke-width="4"/></svg>InkRelay</strong><nav><a id="careLink" href="#care">Care board</a><small id="storage">On this device</small><button id="guide">How it works</button></nav></header>
+<main><div class="intro"><h1 id="title">One stroke, a whole sentence.</h1><p id="help">Draw a shape from its dot, then lift. You decide when to show the words.</p></div>
+<div id="measure" hidden><div class="row"><div id="cue" aria-live="polite"></div><nav><button id="skip">Skip</button><button id="stop">Exit</button></nav></div></div>
+<section><div class="pad"><div class="row"><small id="stage">01 &nbsp; / &nbsp; Draw here</small><button id="clear">Clear</button></div>
+<svg id="board" role="img" aria-label="Draw one continuous stroke here or choose a phrase button below"></svg>
+<div id="result" aria-live="polite"></div></div>
+<aside><div class="row"><h2>My phrases</h2><button class="dark" id="teach">＋ Teach</button></div><div id="cards"></div>
+<div class="note" id="controls"><small>Try it yourself</small><p>Which feels easier on your device?</p><div class="row"><button id="compare" class="dark">Draw vs. tap</button><button id="trial">Test a near miss</button></div></div></aside></section>
+<footer>DBEX · Personal communication prototype · Tap any phrase to preview it without drawing. Practice with non-sensitive phrases on a private device.</footer></main>
+<dialog id="info"><h2>Your hand sets the vocabulary.</h2><p>Start at the dot. Draw once at a comfortable speed, spanning at least 14 pixels. Direction matters. Or choose a card with Tab and Enter.</p><p>Teach a phrase with three examples. InkRelay compares your path with the two closest examples per phrase. A smaller distance means a closer match. A narrow lead triggers a choice. A distant stroke stays unassigned.</p><p>Only Show opens a full-screen card. Speech is optional and requires an installed local voice. No microphone, account or network. Phrases and training strokes stay in this browser when storage is available.</p><p>The video shows a deliberately conflicting pair. The main near-miss test uses the current board.</p><button id="fixture">Replay video example</button><div id="manage"></div><nav><button onclick="this.closest('dialog').close()">Got it</button></nav></dialog>
+<dialog id="form"><h2>Teach a new phrase</h2><p>Choose a movement that feels comfortable. Compare your own stroke with the suggestion below.</p><div id="suggest"></div><form><label>My words<input id="words" required maxlength="64" autocomplete="off" placeholder="Could you write that down?"></label><nav><button type="button" onclick="this.closest('dialog').close()">Cancel</button><button class="dark">Start training</button></nav></form></dialog>
+<dialog id="show"><small>My message</small><h1 id="message"></h1><nav><button id="speak">Read aloud</button><button class="dark" id="back">Done</button></nav><p id="speech"></p></dialog>
+<dialog id="instructions"><small>Personal check · 6 turns</small><h2>Draw or tap?</h2><p>Find each of the three starter phrases once by drawing and once by selecting a card. Check the words and confirm. Each timer starts when the target appears and includes retries.</p><p>Skip a difficult turn or exit at any time. Nothing is spoken, stored or sent. Try the strokes first if they are new to you.</p><nav><button onclick="this.closest('dialog').close()">Back</button><button class="dark" id="begin">Begin</button></nav></dialog>
+<dialog id="results"><small>Just this session</small><h2>How did each method feel?</h2><table><thead><tr><th>Input</th><th>Done</th><th>Median</th><th>Retries</th></tr></thead><tbody id="report"></tbody></table><p>Times include confirmation. Skipped turns have no time. Retries count attempts that did not directly reach the target, including uncertain strokes.</p><p>Three turns per method can help you choose a shortcut. Comfort matters too. Both methods stay available.</p><nav><button class="dark" onclick="this.closest('dialog').close()">Return to board</button></nav></dialog>
+<div id="care" hidden></div><dialog id="ciDialog" aria-labelledby="ciTitle"></dialog><script src="model.js"></script><script src="app.js"></script><script src="compare.js"></script><script src="care-ink.js"></script><script src="care.js"></script></html>
